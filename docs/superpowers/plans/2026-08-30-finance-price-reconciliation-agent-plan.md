@@ -37,8 +37,8 @@
 - 新增： `scripts/run-tests.ps1`
 
 **接口：**
-- `Main.main(String[] args)` 接收 `--reconciliation-dir`, `--quotation-dir`, and `--output-dir`.
-- Python 提供 `GET /health` returning `{ "status": "ok", "service": "document-service", "version": "v1" }`.
+- `Main.main(String[] args)` 接收 `--reconciliation-dir`, `--quotation-dir`, 和 `--output-dir`。
+- Python 提供 `GET /health` 返回 `{ "status": "ok", "service": "document-service", "version": "v1" }`。
 
 - [ ] 步骤 1： 编写 `MainSmokeTest`，验证 CLI 在缺少必要目录时返回非零结果。
 - [ ] 步骤 2： 运行 `javac`/测试命令，确认因 `Main` 不存在而失败。
@@ -58,11 +58,11 @@
 - 新增： `java-agent/src/test/java/com/example/financeagent/domain/RecordKeyTest.java`
 
 **接口：**
-- `FieldNormalizer.normalize(String)` 返回 a trimmed, full-width-normalized, case-folded, whitespace-collapsed value.
-- `RecordKey.of(String supplier, String material, String specification)` 返回 an immutable normalized key.
-- Records retain original values and `SourceRef(fileName, absolutePath, page, sheet, rawFields, confidence)`.
+- `FieldNormalizer.normalize(String)` 返回经过去首尾空白、全角转换、大小写折叠和连续空白合并后的值。
+- `RecordKey.of(String supplier, String material, String specification)` 返回不可变的标准化匹配键。
+- 记录保留原始值以及 `SourceRef(fileName, absolutePath, page, sheet, rawFields, confidence)`。
 
-- [ ] 步骤 1： 编写 full-width text, whitespace, case, and null/blank handling 测试。
+- [ ] 步骤 1： 编写 全角文本、空白、大小写以及 null/空值处理 测试。
 - [ ] 步骤 2： 运行针对性测试，确认因类不存在而失败。
 - [ ] 步骤 3： 只实现测试覆盖的不可变记录和标准化规则。
 - [ ] 步骤 4： 运行针对性测试，确认全部通过。
@@ -77,10 +77,10 @@
 - 新增： `java-agent/src/test/java/com/example/financeagent/domain/ReconciliationMatcherTest.java`
 
 **接口：**
-- `ReconciliationMatcher.match(ReconciliationRecord record, List<QuotationRecord> quotations)` 返回 a result containing status, selected quotation, `BigDecimal` difference, and reason.
+- `ReconciliationMatcher.match(ReconciliationRecord record, List<QuotationRecord> quotations)` 返回包含状态、选中报价、`BigDecimal` 差额和原因的结果。
 - 状态值包括 `MATCHED`、`PRICE_MISMATCH`、`QUOTATION_NOT_FOUND`、`NEED_RECONCILIATION_DATE`、`DUPLICATE_QUOTATION_VERSION` 和 `KEY_NOT_MATCHED`。
 
-- [ ] 步骤 1： 编写 latest eligible quotation, future quotation exclusion, exact equality, mismatch, missing date, missing quotation, and same-date duplicates 测试。
+- [ ] 步骤 1： 编写 最新有效报价、排除未来报价、价格相等、价格不一致、缺少日期、找不到报价和同日重复报价 测试。
 - [ ] 步骤 2： 运行测试，确认匹配器在实现前会失败。
 - [ ] 步骤 3： 按照标准化匹配键和报价日期筛选候选报价。
 - [ ] 步骤 4： 使用 `BigDecimal.compareTo` 实现零容差比较，并保留选中报价的来源证据。
@@ -102,12 +102,12 @@
 **接口：**
 - `POST /api/v1/parse` 接收 `{ "path": "...", "document_role": "quotation|reconciliation" }`.
 - 响应包含 `documentType`、`records`、`source`、`rawFields`、`confidence` 和 `warnings`。
-- Parsers return candidates only; they do not compare prices or choose quotation versions.
+- 解析器只返回候选记录，不比较价格，也不选择报价版本。
 
 - [ ] 步骤 1： 为一个 Excel 报价单和一个 Word 对账单样例编写解析测试，包含 Sheet/来源元数据。
 - [ ] 步骤 2： 运行 pytest，确认因解析器尚未实现而失败。
 - [ ] 步骤 3： 实现最小 Excel、Word、文本和文本型 PDF 适配器，并统一返回模型。
-- [ ] 步骤 4： Validate requested paths are files under an allowed task directory supplied by the caller.
+- [ ] 步骤 4： 校验请求路径必须位于调用方提供的任务目录之下。
 - [ ] 步骤 5： 运行 pytest，确认所有解析测试通过。
 
 ### 任务 5：增加图片 PDF 的 OCR 和抽取冲突处理
@@ -120,12 +120,12 @@
 - 新增： `python-document-service/tests/fixtures/ocr_sample.json`
 
 **接口：**
-- `ImagePdfParser.parse(path)` 返回 OCR tokens with page, bounding box, text, and confidence.
-- `VisionExtractor.extract(tokens, document_role)` 返回 structured field candidates and source positions.
-- `ExtractionReconciler.reconcile(ocr, vision)` 返回 accepted fields or `PARSE_CONFLICT`/`LOW_CONFIDENCE` warnings.
+- `ImagePdfParser.parse(path)` 返回 包含页码、边界框、文本和置信度的 OCR tokens。
+- `VisionExtractor.extract(tokens, document_role)` 返回 结构化字段候选值及其来源位置。
+- `ExtractionReconciler.reconcile(ocr, vision)` 返回 已接受字段，或 `PARSE_CONFLICT`/`LOW_CONFIDENCE` 警告。
 
-- [ ] 步骤 1： 编写 OCR tokens, page preservation, matching OCR/vision values, conflicting unit prices, and low confidence 测试。
-- [ ] 步骤 2： Run pytest and verify the tests fail before implementation.
+- [ ] 步骤 1： 编写 OCR tokens、页码保留、OCR/视觉值一致、单价冲突和低置信度 测试。
+- [ ] 步骤 2： 运行 pytest，确认实现前测试失败。
 - [ ] 步骤 3： 实现 PaddleOCR 适配边界和用于离线测试的确定性样例适配器。
 - [ ] 步骤 4： 实现冲突规则，禁止静默选择存在争议的价格。
 - [ ] 步骤 5： 运行 pytest，确认图片 PDF 测试不依赖外部模型密钥即可通过。
@@ -142,11 +142,11 @@
 - 新增： `java-agent/src/test/java/com/example/financeagent/application/FinanceReconciliationAgentTest.java`
 
 **接口：**
-- `AgentTool<I,O>` 提供 `name()` and `execute(I input)`.
-- `ToolRegistry.register(AgentTool<?,?>)` and `ToolRegistry.execute(String, Object)` provide internal tool calls.
-- `FinanceReconciliationAgent.run(Path reconciliationDir, Path quotationDir, Path outputDir)` 返回 a task summary and writes append-only audit events.
+- `AgentTool<I,O>` 提供 `name()` 和 `execute(I input)`。
+- `ToolRegistry.register(AgentTool<?,?>)` 和 `ToolRegistry.execute(String, Object)` 提供内部工具调用。
+- `FinanceReconciliationAgent.run(Path reconciliationDir, Path quotationDir, Path outputDir)` 返回任务摘要并写入追加式审计事件。
 
-- [ ] 步骤 1： 编写 tool registration, directory isolation, missing-date pause, and audit event ordering 测试。
+- [ ] 步骤 1： 编写 工具注册、目录隔离、缺少日期暂停和审计事件顺序 测试。
 - [ ] 步骤 2： 运行测试，确认实现前失败。
 - [ ] 步骤 3： 实现带超时和结构化错误的工具注册表及 HTTP 客户端。
 - [ ] 步骤 4： 实现编排循环：扫描 → 解析 → 标准化 → 匹配 → 分类。
@@ -162,8 +162,8 @@
 - 新增： `tests/e2e/test_price_reconciliation.ps1`
 
 **接口：**
-- `ReconciliationReportWriter.write(TaskSummary summary, Path outputDir)` creates `reconciliation-report.xlsx`, `review-required.xlsx`, and `audit.jsonl`.
-- Report columns include both prices, difference, result, quotation file name, full path, page/Sheet, raw field names, confidence, and reason.
+- `ReconciliationReportWriter.write(TaskSummary summary, Path outputDir)` 生成 `reconciliation-report.xlsx`、`review-required.xlsx` 和 `audit.jsonl`。
+- 报告列包括对账单价格、报价单价格、差额、结果、报价文件名、完整路径、页码/Sheet、原始字段名、置信度和原因。
 
 - [ ] 步骤 1： 编写报告测试，验证必要表头以及一条匹配、一条不匹配、一条待审核记录。
 - [ ] 步骤 2： 运行测试，确认实现前失败。
@@ -185,9 +185,10 @@
 
 - [ ] 步骤 1： 在 `scripts/run-tests.ps1` 中以命令清单形式加入文档测试。
 - [ ] 步骤 2： 使用脱敏样例执行文档中的命令。
-- [ ] 步骤 3： Fix documentation commands until they reproduce the verified end-to-end run.
+- [ ] 步骤 3： 修正文档命令，直到可以复现已验证的端到端运行结果。
 - [ ] 步骤 4： 检查最终文件清单，确认 DSH 源码、ZIP 文件、缓存和已安装 skill 仍被忽略。
 - [ ] 步骤 5： 执行最终验证，并按功能拆分提交实现代码。
+
 
 
 
