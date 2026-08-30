@@ -11,15 +11,17 @@ $javaTests = @(
     "com.example.financeagent.domain.FieldNormalizerTest",
     "com.example.financeagent.domain.RecordKeyTest",
     "com.example.financeagent.domain.DomainRecordTest",
-    "com.example.financeagent.domain.ReconciliationMatcherTest"
+    "com.example.financeagent.domain.ReconciliationMatcherTest",
+    "com.example.financeagent.application.FinanceReconciliationAgentTest",
+    "com.example.financeagent.application.DocumentServiceClientTest"
 )
 
 New-Item -ItemType Directory -Force $javaBuild | Out-Null
-javac -encoding UTF-8 -d $javaBuild $javaSources
+javac --add-modules jdk.httpserver -encoding UTF-8 -d $javaBuild $javaSources
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 foreach ($testClass in $javaTests) {
-    java -cp $javaBuild $testClass
+    java --add-modules jdk.httpserver -cp $javaBuild $testClass
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
