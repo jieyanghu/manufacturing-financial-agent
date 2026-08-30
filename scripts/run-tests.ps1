@@ -39,3 +39,27 @@ try {
 finally {
     Pop-Location
 }
+$requiredFiles = @(
+    (Join-Path $projectRoot "README.md"),
+    (Join-Path $projectRoot "docs\operations\local-run.md"),
+    (Join-Path $projectRoot "docs\operations\ocr-review.md"),
+    (Join-Path $projectRoot "scripts\run-agent.ps1"),
+    (Join-Path $projectRoot "tests\e2e\test_price_reconciliation.ps1")
+)
+foreach ($requiredFile in $requiredFiles) {
+    if (-not (Test-Path $requiredFile)) {
+        throw "缺少运行文档或脚本：$requiredFile"
+    }
+}
+foreach ($scriptPath in $requiredFiles | Where-Object { $_.EndsWith(".ps1") }) {
+    $tokens = $null
+    $parseErrors = $null
+    [System.Management.Automation.Language.Parser]::ParseFile(
+        $scriptPath,
+        [ref]$tokens,
+        [ref]$parseErrors
+    ) | Out-Null
+    if ($parseErrors.Count -gt 0) {
+        throw "PowerShell 脚本语法错误：$scriptPath"
+    }
+}
