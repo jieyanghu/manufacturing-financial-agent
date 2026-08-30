@@ -1,0 +1,26 @@
+# Local Codex/agent skills and downloaded learning materials
+.agents/
+skill-sources/
+skills-lock.json
+
+# Downloaded DSH source and archive
+deepseek-harness-source/
+deepseek-harness-source.zip
+
+# Local package caches
+.npm-cache/
+
+# Python/Java/IDE/local files
+__pycache__/
+*.pyc
+.venv/
+target/
+build/
+.idea/
+.vscode/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
