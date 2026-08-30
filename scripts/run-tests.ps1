@@ -10,7 +10,8 @@ $javaTests = @(
     "com.example.financeagent.cli.MainSmokeTest",
     "com.example.financeagent.domain.FieldNormalizerTest",
     "com.example.financeagent.domain.RecordKeyTest",
-    "com.example.financeagent.domain.DomainRecordTest"
+    "com.example.financeagent.domain.DomainRecordTest",
+    "com.example.financeagent.domain.ReconciliationMatcherTest"
 )
 
 New-Item -ItemType Directory -Force $javaBuild | Out-Null
