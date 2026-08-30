@@ -27,3 +27,4 @@ build/
 
 # Isolated development worktrees
 .worktrees/
+*.egg-info/
