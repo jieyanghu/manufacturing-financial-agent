@@ -79,7 +79,7 @@ public final class FinanceReconciliationAgent {
                 "recordsCompared", Integer.toString(comparisons.size())
         ));
         return new TaskSummary(
-                reconciliationsRoot, quotationsRoot, outputRoot, filesProcessed, comparisons
+                reconciliationsRoot, quotationsRoot, outputRoot, filesProcessed, comparisons, auditLog.events()
         );
     }
 

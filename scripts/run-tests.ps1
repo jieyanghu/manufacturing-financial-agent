@@ -13,7 +13,9 @@ $javaTests = @(
     "com.example.financeagent.domain.DomainRecordTest",
     "com.example.financeagent.domain.ReconciliationMatcherTest",
     "com.example.financeagent.application.FinanceReconciliationAgentTest",
-    "com.example.financeagent.application.DocumentServiceClientTest"
+    "com.example.financeagent.application.DocumentServiceClientTest",
+    "com.example.financeagent.application.DocumentJsonDecoderTest",
+    "com.example.financeagent.report.ReconciliationReportWriterTest"
 )
 
 New-Item -ItemType Directory -Force $javaBuild | Out-Null

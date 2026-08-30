@@ -54,7 +54,7 @@ public final class AuditLog {
         }
     }
 
-    private static String toJson(AuditEvent event) {
+    public static String toJson(AuditEvent event) {
         StringBuilder detailsJson = new StringBuilder("{");
         boolean first = true;
         for (var entry : new TreeMap<>(event.details()).entrySet()) {
