@@ -24,3 +24,7 @@ build/
 .env
 .env.*
 !.env.example
+
+# Isolated development worktrees
+.worktrees/
+*.egg-info/
